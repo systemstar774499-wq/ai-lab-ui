@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1220">
+<title>AI Lab — Corporate Intelligence Platform</title>
+<style>
+:root{--bg:#0b1220;--panel:#111c2e;--panel2:#16243a;--line:#263750;--text:#e8eef7;--muted:#91a2b9;--blue:#4e8cff;--cyan:#3dd6d0;--green:#43c59e;--amber:#f4b860;--red:#ef6b73;--shadow:0 16px 45px #02081766}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 70% -20%,#1c3d65 0,transparent 32%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{display:flex;min-height:100vh}.sidebar{width:258px;background:#0c1626;border-right:1px solid var(--line);padding:22px 15px;display:flex;flex-direction:column;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:12px;padding:2px 9px 25px}.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#4389ff,#35d1c7);display:grid;place-items:center;color:#061426;font-weight:900;font-size:19px;box-shadow:0 8px 24px #347cff44}.brand strong{font-size:16px;letter-spacing:.2px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px;text-transform:uppercase}
+.nav-label{color:#62758e;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:12px 12px 7px}.nav{display:grid;gap:4px}.nav button{border:0;background:transparent;color:#aab8ca;text-align:left;padding:10px 12px;border-radius:9px;display:flex;align-items:center;gap:12px;transition:.2s}.nav button:hover{background:#172840;color:white}.nav button.active{background:linear-gradient(90deg,#1b3b68,#172a45);color:#fff;box-shadow:inset 2px 0 var(--blue)}.ico{width:19px;text-align:center;font-size:16px}.nav .tag{margin-left:auto;font-size:9px;color:#7ddbd4;background:#153a42;padding:2px 6px;border-radius:5px}
+.sidebar-bottom{margin-top:auto}.user-card{border:1px solid var(--line);background:#111f33;border-radius:12px;padding:12px;display:flex;gap:10px;align-items:center}.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#5b91ff,#44d3c2);display:grid;place-items:center;color:#061426;font-weight:800}.user-card small{display:block;color:var(--muted);font-size:11px}
+.main{min-width:0;flex:1}.topbar{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;background:#0b1423b8;backdrop-filter:blur(12px);position:sticky;top:0;z-index:5}.crumb{color:var(--muted);font-size:12px}.crumb b{color:var(--text);font-weight:600}.top-actions{display:flex;align-items:center;gap:12px}.status-pill{border:1px solid #235c50;color:#6ee0b7;background:#102d2a;border-radius:30px;padding:6px 10px;font-size:11px;display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}.icon-btn{border:1px solid var(--line);background:var(--panel);color:#b8c6d8;border-radius:9px;width:34px;height:34px}
+.content{padding:30px 34px 50px;max-width:1600px;margin:auto}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:25px}.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:1.8px;text-transform:uppercase;font-weight:700}.page-head h1{font-size:27px;letter-spacing:-.7px;margin:5px 0 4px}.page-head p{color:var(--muted);margin:0}.btn{border:1px solid var(--line);background:#17263b;color:#dce7f5;border-radius:9px;padding:9px 13px;font-weight:600;font-size:12px;transition:.2s}.btn:hover{border-color:#5278ad;background:#1c3454}.btn.primary{background:linear-gradient(135deg,#3978e6,#3d9dcb);border:0;color:white;box-shadow:0 7px 20px #347cff33}.btn.primary:hover{filter:brightness(1.1)}.btn.ghost{background:transparent}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:linear-gradient(145deg,#142238,#101b2c);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat-icon{width:32px;height:32px;border-radius:9px;background:#1c3454;display:grid;place-items:center;color:#7bb1ff;font-size:16px}.stat-value{font-size:28px;font-weight:750;letter-spacing:-1px;margin:12px 0 2px}.stat-foot{font-size:11px;color:var(--muted)}.positive{color:var(--green)}.amber{color:var(--amber)}.blue{color:#83b3ff}
+.overview{grid-template-columns:1.55fr 1fr;margin-bottom:18px}.card-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.card-title h3{font-size:14px;margin:0}.card-title span{font-size:11px;color:var(--muted)}.chart{height:205px;position:relative;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0,transparent 49px,#24344a 50px);overflow:hidden}.chart svg{width:100%;height:100%}.legend{display:flex;gap:18px;margin-top:12px;color:var(--muted);font-size:11px}.legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:var(--blue)}.legend span:nth-child(2) i{background:var(--cyan)}
+.model-list{display:grid;gap:12px}.model-row{display:flex;align-items:center;gap:10px}.model-logo{width:35px;height:35px;border-radius:10px;background:#1d3657;display:grid;place-items:center;color:#8db9ff;font-weight:800}.model-info{flex:1;min-width:0}.model-info b{font-size:12px}.model-info small{display:block;color:var(--muted);font-size:10px}.model-state{font-size:10px;color:var(--green)}.progress{height:5px;background:#263750;border-radius:5px;overflow:hidden;margin-top:6px}.progress i{height:100%;display:block;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:5px}
+.bottom-grid{grid-template-columns:1.25fr 1fr}.activity{display:grid;gap:14px}.activity-row{display:flex;gap:11px;align-items:flex-start}.activity-ico{width:29px;height:29px;border-radius:9px;background:#1b3452;display:grid;place-items:center;color:#82b1f8;flex-shrink:0}.activity-row b{font-size:12px;display:block}.activity-row small{color:var(--muted);font-size:10px}.activity-row time{margin-left:auto;color:#70839c;font-size:10px;white-space:nowrap}.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quick{border:1px solid var(--line);background:#132239;border-radius:11px;padding:14px;text-align:left;color:var(--text)}.quick:hover{border-color:#4b78b7;transform:translateY(-1px)}.quick .qico{font-size:19px;margin-bottom:8px}.quick b{display:block;font-size:12px}.quick small{color:var(--muted);font-size:10px}
+.demo-note{margin-top:18px;padding:10px 13px;border:1px dashed #745d36;background:#2a2418;color:#e5c58d;border-radius:9px;font-size:11px}
+.page{display:none}.page.active{display:block}
+.two-col{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:600px}th{text-align:left;color:#8295ad;font-size:10px;text-transform:uppercase;letter-spacing:.8px;font-weight:600;padding:11px;border-bottom:1px solid var(--line)}td{padding:13px 11px;border-bottom:1px solid #213149;color:#d3deeb;font-size:12px}tr:last-child td{border-bottom:0}.badge{display:inline-flex;padding:4px 8px;border-radius:20px;font-size:10px;background:#18352f;color:#6bd9ac}.badge.warn{background:#3a2e1b;color:#f0c06c}.badge.info{background:#1c3150;color:#8db8ff}.badge.gray{background:#293448;color:#a9b7c9}
+.search{background:#0e192a;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:9px 11px;outline:none;width:220px}.search:focus,textarea:focus{border-color:#4e8cff}
+.chat-layout{display:grid;grid-template-columns:1fr 270px;gap:16px}.chatbox{height:510px;display:flex;flex-direction:column}.chat-messages{flex:1;overflow:auto;display:flex;flex-direction:column;gap:14px;padding:8px 4px 18px}.message{max-width:82%;padding:12px 14px;border-radius:12px;background:#1a2b43;color:#dce6f3;font-size:12px}.message.user{align-self:flex-end;background:#214b7b}.message small{display:block;color:#8fa5c2;font-size:9px;margin-bottom:5px}.chat-compose{display:flex;gap:9px;border-top:1px solid var(--line);padding-top:14px}.chat-compose textarea{resize:none;flex:1;min-height:42px;max-height:100px;background:#0e192a;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:10px;outline:none}.side-info{display:grid;gap:12px;align-content:start}.info-line{display:flex;justify-content:space-between;font-size:11px;padding:8px 0;border-bottom:1px solid #25354b}.info-line span{color:var(--muted)}
+.metric-big{font-size:24px;font-weight:750}.barline{height:8px;background:#263750;border-radius:9px;margin:8px 0 14px;overflow:hidden}.barline i{display:block;height:100%;background:linear-gradient(90deg,#397be9,#38d0c4);border-radius:9px}
+.module-grid{grid-template-columns:repeat(3,1fr)}.module-card{min-height:165px}.module-card .module-icon{font-size:24px;margin-bottom:14px}.module-card h3{margin:0 0 5px;font-size:14px}.module-card p{margin:0;color:var(--muted);font-size:11px}.module-card .module-foot{margin-top:18px;color:#83b3ff;font-size:10px}
+.toast{position:fixed;right:24px;bottom:24px;background:#173d38;border:1px solid #2a7769;color:#a5f1d9;padding:12px 16px;border-radius:10px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:20}.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:1050px){.sidebar{width:220px}.stats{grid-template-columns:repeat(2,1fr)}.overview,.bottom-grid,.two-col{grid-template-columns:1fr}.module-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.sidebar{width:66px;padding:15px 8px}.brand{padding:4px 5px 20px}.brand>div:last-child,.nav-label,.nav button .nav-text,.nav .tag,.user-card>div:last-child{display:none}.nav button{justify-content:center;padding:11px 4px}.ico{font-size:18px}.user-card{padding:7px;justify-content:center}.topbar{padding:0 15px}.content{padding:22px 15px}.page-head{display:block}.page-head .btn{margin-top:14px}.stats{gap:9px}.stat-value{font-size:23px}.chat-layout{grid-template-columns:1fr}.chat-layout .side-info{grid-template-columns:1fr 1fr}.module-grid{grid-template-columns:1fr}.search{width:150px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">AI</div><div><strong>AI LAB</strong><small>Corporate platform</small></div></div>
+  <div class="nav-label">Рабочее пространство</div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard"><span class="ico">▦</span><span class="nav-text">Обзор системы</span></button>
+    <button data-page="assistant"><span class="ico">✧</span><span class="nav-text">AI Ассистент</span><span class="tag">DEMO</span></button>
+    <button data-page="legal"><span class="ico">▤</span><span class="nav-text">Legal Intelligence</span></button>
+    <button data-page="finance"><span class="ico">◫</span><span class="nav-text">Financial Intelligence</span></button>
+  </nav>
+  <div class="nav-label">Управление платформой</div>
+  <nav class="nav">
+    <button data-page="models"><span class="ico">◈</span><span class="nav-text">Модели AI</span></button>
+    <button data-page="users"><span class="ico">♙</span><span class="nav-text">Пользователи и роли</span></button>
+    <button data-page="monitoring"><span class="ico">⌁</span><span class="nav-text">Мониторинг GPU</span></button>
+    <button data-page="settings"><span class="ico">⚙</span><span class="nav-text">Администрирование</span></button>
+  </nav>
+  <div class="sidebar-bottom"><div class="user-card"><div class="avatar">SA</div><div><b style="font-size:12px">System Admin</b><small>Локальный профиль · Demo</small></div></div></div>
+</aside>
+<main class="main">
+<header class="topbar"><div class="crumb">AI LAB <span style="color:#536982">/</span> <b id="crumb">Обзор системы</b></div><div class="top-actions"><div class="status-pill"><i class="dot"></i> Локальная среда · Demo</div><button class="icon-btn" onclick="toast('Уведомлений пока нет')">♧</button><div class="avatar" style="width:30px;height:30px;font-size:11px">SA</div></div></header>
+<div class="content">
+<section class="page active" id="dashboard">
+ <div class="page-head"><div><div class="eyebrow">CONTROL CENTER / OVERVIEW</div><h1>Обзор AI-платформы</h1><p>Единая точка управления корпоративными AI-сервисами</p></div><button class="btn primary" onclick="toast('Демонстрационный отчёт сформирован')">＋ Создать отчёт</button></div>
+ <div class="grid stats">
+  <div class="card"><div class="stat-top"><span>AI-модели</span><div class="stat-icon">◈</div></div><div class="stat-value">03</div><div class="stat-foot"><span class="positive">● 2 активны</span> · 1 тестовая</div></div>
+  <div class="card"><div class="stat-top"><span>Документы в базе</span><div class="stat-icon">▤</div></div><div class="stat-value">1 284</div><div class="stat-foot"><span class="positive">+ 42</span> за демонстрационный период</div></div>
+  <div class="card"><div class="stat-top"><span>AI-запросы</span><div class="stat-icon">✧</div></div><div class="stat-value">2 847</div><div class="stat-foot">Тестовая статистика использования</div></div>
+  <div class="card"><div class="stat-top"><span>Пользователи</span><div class="stat-icon">♙</div></div><div class="stat-value">01 <span style="font-size:13px;color:#8295ad;font-weight:500">/ 20</span></div><div class="stat-foot">Пилотный режим · 1 пользователь</div></div>
+ </div>
+ <div class="grid overview">
+  <div class="card"><div class="card-title"><h3>Активность AI-платформы</h3><span>Последние 7 дней · Demo</span></div><div class="chart"><svg viewBox="0 0 700 205" preserveAspectRatio="none"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4e8cff" stop-opacity=".35"/><stop offset="1" stop-color="#4e8cff" stop-opacity="0"/></linearGradient></defs><path d="M0 160 C45 150 65 120 105 130 S160 90 205 112 S260 60 305 90 S360 120 405 75 S470 95 510 48 S580 65 620 35 S670 52 700 20 L700 205 L0 205Z" fill="url(#area)"/><path d="M0 160 C45 150 65 120 105 130 S160 90 205 112 S260 60 305 90 S360 120 405 75 S470 95 510 48 S580 65 620 35 S670 52 700 20" fill="none" stroke="#5b9aff" stroke-width="3"/><path d="M0 180 C55 170 70 160 110 166 S170 135 205 150 S260 130 305 145 S360 155 405 125 S470 140 510 112 S580 120 620 95 S670 105 700 80" fill="none" stroke="#3dd6d0" stroke-width="2" stroke-dasharray="5 5"/></svg></div><div class="legend"><span><i></i>AI-запросы</span><span><i></i>Обработка документов</span></div></div>
+  <div class="card"><div class="card-title"><h3>Состояние моделей</h3><span class="positive">● Система готова</span></div><div class="model-list">
+   <div class="model-row"><div class="model-logo">Q</div><div class="model-info"><b>Qwen3 4B Instruct</b><small>Основная языковая модель</small><div class="progress"><i style="width:78%"></i></div></div><span class="model-state">Активна</span></div>
+   <div class="model-row"><div class="model-logo">E</div><div class="model-info"><b>Qwen3 Embedding 8B</b><small>Векторизация документов</small><div class="progress"><i style="width:64%"></i></div></div><span class="model-state">Активна</span></div>
+   <div class="model-row"><div class="model-logo">Q</div><div class="model-info"><b>Qwen3.5 4B</b><small>Экспериментальная модель</small><div class="progress"><i style="width:28%"></i></div></div><span class="model-state" style="color:var(--amber)">Тест</span></div>
+  </div></div>
+ </div>
+ <div class="grid bottom-grid">
+  <div class="card"><div class="card-title"><h3>Последние события</h3><span>Журнал активности</span></div><div class="activity">
+   <div class="activity-row"><div class="activity-ico">▤</div><div><b>Добавлен нормативный документ</b><small>Документ зарегистрирован в Legal Intelligence</small></div><time>10:42</time></div>
+   <div class="activity-row"><div class="activity-ico">✧</div><div><b>Завершён AI-анализ</b><small>Тестовый запрос обработан локальной моделью</small></div><time>10:18</time></div>
+   <div class="activity-row"><div class="activity-ico">♙</div><div><b>Выполнен вход администратора</b><small>Локальная демонстрационная сессия</small></div><time>09:56</time></div>
+  </div></div>
+  <div class="card"><div class="card-title"><h3>Быстрый доступ</h3><span>Модули платформы</span></div><div class="quick-grid">
+   <button class="quick" onclick="go('assistant')"><div class="qico">✧</div><b>AI Ассистент</b><small>Диалог с моделью</small></button>
+   <button class="quick" onclick="go('legal')"><div class="qico">▤</div><b>Нормативные документы</b><small>Поиск и анализ</small></button>
+   <button class="quick" onclick="go('finance')"><div class="qico">◫</div><b>Финансовая аналитика</b><small>Показатели и отчёты</small></button>
+   <button class="quick" onclick="go('monitoring')"><div class="qico">⌁</div><b>GPU Monitoring</b><small>Ресурсы и нагрузка</small></button>
+  </div></div>
+ </div>
+ <div class="demo-note">⚠ Демонстрационный интерфейс. Цифры, графики и статусы являются тестовыми данными и не отражают фактическое состояние серверов или корпоративных систем.</div>
+</section>
+
+<section class="page" id="assistant">
+ <div class="page-head"><div><div class="eyebrow">AI WORKSPACE / CHAT</div><h1>AI Ассистент</h1><p>Интерфейс локального интеллектуального помощника</p></div><button class="btn" onclick="clearChat()">Новый диалог</button></div>
+ <div class="chat-layout"><div class="card chatbox"><div class="card-title"><h3>Новый диалог</h3><span class="badge info">Qwen3 4B · Demo</span></div><div class="chat-messages" id="messages"><div class="message"><small>AI LAB ASSISTANT · 10:42</small>Здравствуйте. Я демонстрационный интерфейс корпоративного AI-ассистента. Могу показать сценарии анализа нормативных документов и финансовых данных. Ответы здесь имитируются и не обращаются к реальной модели.</div><div class="message"><small>ПРИМЕР ЗАПРОСА</small>Проанализируй документ и выдели ключевые требования, сроки и ответственных.</div></div><div class="chat-compose"><textarea id="prompt" placeholder="Введите запрос к AI-ассистенту..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage()}"></textarea><button class="btn primary" onclick="sendMessage()">Отправить ↑</button></div></div>
+ <div class="side-info"><div class="card"><div class="card-title"><h3>Параметры модели</h3></div><div class="info-line"><span>Модель</span><b>Qwen3 4B</b></div><div class="info-line"><span>Режим</span><b>Локальный</b></div><div class="info-line"><span>Контекст</span><b>Demo</b></div><div class="info-line"><span>Подключение</span><b class="positive">Макет</b></div></div><div class="card"><div class="card-title"><h3>Примеры запросов</h3></div><button class="quick" style="width:100%;margin-bottom:8px" onclick="sample('Сделай краткое резюме нормативного документа')">Резюме нормативного документа</button><button class="quick" style="width:100%;margin-bottom:8px" onclick="sample('Сравни финансовые показатели организаций')">Сравнение финансовых показателей</button><button class="quick" style="width:100%" onclick="sample('Найди риски и противоречия в документе')">Поиск рисков и противоречий</button></div></div></div>
+ <div class="demo-note">⚠ Отправка сообщений демонстрирует UX. Для реальных ответов требуется подключить FastAPI и Ollama.</div>
+</section>
+
+<section class="page" id="legal">
+ <div class="page-head"><div><div class="eyebrow">KNOWLEDGE BASE / LEGAL</div><h1>Legal Intelligence</h1><p>Управление нормативно-правовыми документами и корпоративной базой знаний</p></div><button class="btn primary" onclick="toast('В рабочей версии здесь будет загрузка документа')">＋ Загрузить документ</button></div>
+ <div class="grid stats">
+  <div class="card"><div class="stat-top">Всего документов<div class="stat-icon">▤</div></div><div class="stat-value">1 284</div><div class="stat-foot">Демонстрационные данные</div></div>
+  <div class="card"><div class="stat-top">Проверено источников<div class="stat-icon">✓</div></div><div class="stat-value">936</div><div class="stat-foot">Статус source checked</div></div>
+  <div class="card"><div class="stat-top">На проверке<div class="stat-icon">◷</div></div><div class="stat-value">48</div><div class="stat-foot amber">Требуют внимания</div></div>
+  <div class="card"><div class="stat-top">Языки<div class="stat-icon">文</div></div><div class="stat-value">03</div><div class="stat-foot">UZ · RU · UZ-Cyrl</div></div>
+ </div>
+ <div class="card"><div class="card-title"><h3>Реестр нормативных документов</h3><input class="search" placeholder="Поиск по реестру..." oninput="filterRows(this,'legal-table')"></div><div class="table-wrap"><table id="legal-table"><thead><tr><th>Наименование</th><th>Тип</th><th>Язык</th><th>Версия</th><th>Статус</th><th>Дата</th></tr></thead><tbody>
+ <tr><td>Бюджетный кодекс Республики Узбекистан</td><td>Кодекс</td><td>RU</td><td>Ред. 2025</td><td><span class="badge">Проверен</span></td><td>12.11.2026</td></tr>
+ <tr><td>Инструкция по бухгалтерскому учёту в бюджетных организациях</td><td>Инструкция</td><td>RU</td><td>№ 2169</td><td><span class="badge">Проверен</span></td><td>10.11.2026</td></tr>
+ <tr><td>Меҳнат кодекси</td><td>Кодекс</td><td>UZ-Cyrl</td><td>Ред. 2024</td><td><span class="badge warn">На проверке</span></td><td>08.11.2026</td></tr>
+ <tr><td>Единый план счетов бухгалтерского учёта</td><td>Нормативный акт</td><td>RU</td><td>Версия 2</td><td><span class="badge">Проверен</span></td><td>05.11.2026</td></tr>
+ <tr><td>Порядок исполнения бюджетов</td><td>Положение</td><td>UZ</td><td>Ред. 2026</td><td><span class="badge info">Не проверен</span></td><td>02.11.2026</td></tr>
+ </tbody></table></div></div>
+ <div class="demo-note">⚠ Реестр заполнен демонстрационными записями. Не является официальной нормативной базой.</div>
+</section>
+
+<section class="page" id="finance">
+ <div class="page-head"><div><div class="eyebrow">DATA INTELLIGENCE / FINANCE</div><h1>Financial Intelligence</h1><p>Аналитика финансовых показателей и интеграция с корпоративными источниками</p></div><button class="btn" onclick="toast('Демонстрационный отчёт экспортирован')">⇩ Экспорт отчёта</button></div>
+ <div class="grid stats">
+  <div class="card"><div class="stat-top">Общий объём расходов<div class="stat-icon">◫</div></div><div class="stat-value">₸ 84.2 млрд</div><div class="stat-foot">Тестовое значение</div></div>
+  <div class="card"><div class="stat-top">Организаций в наборе<div class="stat-icon">▦</div></div><div class="stat-value">247</div><div class="stat-foot">Демонстрационная выборка</div></div>
+  <div class="card"><div class="stat-top">Показателей<div class="stat-icon">⌁</div></div><div class="stat-value">36</div><div class="stat-foot">В аналитической модели</div></div>
+  <div class="card"><div class="stat-top">Источник данных<div class="stat-icon">◉</div></div><div class="stat-value" style="font-size:19px">Metabase MCP</div><div class="stat-foot amber">Интеграция запланирована</div></div>
+ </div>
+ <div class="grid two-col"><div class="card"><div class="card-title"><h3>Расходы по направлениям</h3><span>Demo · условные данные</span></div>
+  <div style="display:grid;gap:15px"><div><div class="stat-top"><span>Оплата труда</span><b>52%</b></div><div class="barline"><i style="width:52%"></i></div></div><div><div class="stat-top"><span>Коммунальные услуги</span><b>18%</b></div><div class="barline"><i style="width:18%"></i></div></div><div><div class="stat-top"><span>Товары и услуги</span><b>21%</b></div><div class="barline"><i style="width:21%"></i></div></div><div><div class="stat-top"><span>Прочие расходы</span><b>9%</b></div><div class="barline"><i style="width:9%"></i></div></div></div></div>
+ <div class="card"><div class="card-title"><h3>AI-аналитика</h3><span class="badge warn">Demo</span></div><p style="color:var(--muted);font-size:12px">Пример аналитического вывода</p><div style="font-size:13px;line-height:1.8">• Наибольшая доля расходов приходится на оплату труда.<br>• Для углублённого анализа требуется детализация по периодам и организациям.<br>• Следующий шаг — подключение Metabase MCP и проверка доступных инструментов.</div><button class="btn primary" style="margin-top:18px" onclick="toast('AI-анализ доступен после интеграции MCP')">Запустить AI-анализ</button></div></div>
+ <div class="demo-note">⚠ Все суммы и доли вымышлены для демонстрации интерфейса. Подключения к Metabase нет.</div>
+</section>
+
+<section class="page" id="models">
+ <div class="page-head"><div><div class="eyebrow">MODEL MANAGEMENT</div><h1>Модели AI</h1><p>Каталог моделей, назначение и параметры развёртывания</p></div><button class="btn primary" onclick="toast('Добавление модели будет доступно в backend-версии')">＋ Добавить модель</button></div>
+ <div class="grid module-grid">
+  <div class="card module-card"><div class="module-icon">◈</div><h3>Qwen3 4B Instruct</h3><p>Основная модель генерации ответов. Локальный inference через Ollama.</p><div class="module-foot">● Активная · Demo</div></div>
+  <div class="card module-card"><div class="module-icon">⌗</div><h3>Qwen3 Embedding 8B</h3><p>Модель эмбеддингов для семантического поиска и RAG.</p><div class="module-foot">● Активная · Demo</div></div>
+  <div class="card module-card"><div class="module-icon">◈</div><h3>Qwen3.5 4B</h3><p>Экспериментальная модель для сравнительной оценки качества.</p><div class="module-foot" style="color:var(--amber)">◷ Тестирование · Demo</div></div>
+  <div class="card module-card"><div class="module-icon">⚗</div><h3>Fine-tuning Lab</h3><p>Подготовка экспериментов LoRA/QLoRA, датасетов и оценки результатов.</p><div class="module-foot">Планируемый компонент</div></div>
+  <div class="card module-card"><div class="module-icon">▤</div><h3>Model Evaluation</h3><p>Тестовые наборы, метрики качества, задержка и потребление VRAM.</p><div class="module-foot">Планируемый компонент</div></div>
+  <div class="card module-card"><div class="module-icon">⇄</div><h3>Model Serving</h3><p>Единый API-доступ к локальным моделям и управление версиями.</p><div class="module-foot">Планируемый компонент</div></div>
+ </div><div class="demo-note">⚠ Каталог показывает целевую структуру. Управление моделями и запуск Fine-tuning не подключены.</div>
+</section>
+
+<section class="page" id="users">
+ <div class="page-head"><div><div class="eyebrow">IDENTITY & ACCESS MANAGEMENT</div><h1>Пользователи и роли</h1><p>Централизованное управление доступом к AI-модулям</p></div><button class="btn primary" onclick="toast('Создание пользователя будет доступно после реализации IAM')">＋ Создать пользователя</button></div>
+ <div class="grid stats">
+  <div class="card"><div class="stat-top">Пользователи<div class="stat-icon">♙</div></div><div class="stat-value">01</div><div class="stat-foot">Пилотная конфигурация</div></div>
+  <div class="card"><div class="stat-top">Роли<div class="stat-icon">◈</div></div><div class="stat-value">08</div><div class="stat-foot">Проектируемая модель RBAC</div></div>
+  <div class="card"><div class="stat-top">AI-модули<div class="stat-icon">▦</div></div><div class="stat-value">04</div><div class="stat-foot">Разграничение по разрешениям</div></div>
+  <div class="card"><div class="stat-top">MFA<div class="stat-icon">◇</div></div><div class="stat-value">—</div><div class="stat-foot">Запланировано</div></div>
+ </div>
+ <div class="card"><div class="card-title"><h3>Матрица ролей</h3><span class="badge info">Проект IAM</span></div><div class="table-wrap"><table><thead><tr><th>Роль</th><th>Управление</th><th>Legal AI</th><th>Financial AI</th><th>Аудит</th></tr></thead><tbody>
+ <tr><td>Super Admin</td><td><span class="badge">Полный</span></td><td>Да</td><td>Да</td><td>Да</td></tr>
+ <tr><td>System Admin</td><td>Система</td><td>По правам</td><td>По правам</td><td>Тех. журнал</td></tr>
+ <tr><td>Security Admin</td><td>Безопасность</td><td>По правам</td><td>По правам</td><td>Да</td></tr>
+ <tr><td>Legal Analyst</td><td>Нет</td><td><span class="badge">Полный модуль</span></td><td>Нет</td><td>Свой журнал</td></tr>
+ <tr><td>Financial Analyst</td><td>Нет</td><td>Нет</td><td><span class="badge">Полный модуль</span></td><td>Свой журнал</td></tr>
+ </tbody></table></div></div>
+ <div class="demo-note">⚠ Матрица отражает проектируемую модель RBAC. Реальная аутентификация, права и журнал аудита не реализованы в UI-прототипе.</div>
+</section>
+
+<section class="page" id="monitoring">
+ <div class="page-head"><div><div class="eyebrow">INFRASTRUCTURE / GPU</div><h1>Мониторинг GPU</h1><p>Макет панели наблюдения за вычислительными ресурсами</p></div><span class="badge warn">Данные симуляции</span></div>
+ <div class="grid stats">
+  <div class="card"><div class="stat-top">GPU Utilization<div class="stat-icon">▥</div></div><div class="stat-value">68%</div><div class="stat-foot">Симулированная нагрузка</div></div>
+  <div class="card"><div class="stat-top">VRAM<div class="stat-icon">▤</div></div><div class="stat-value">21.4 GB</div><div class="stat-foot">Из 32 GB · пример RTX 5090</div></div>
+  <div class="card"><div class="stat-top">Температура<div class="stat-icon">♨</div></div><div class="stat-value">64°C</div><div class="stat-foot positive">Условный нормальный режим</div></div>
+  <div class="card"><div class="stat-top">Power Draw<div class="stat-icon">ϟ</div></div><div class="stat-value">312 W</div><div class="stat-foot">Симулированное значение</div></div>
+ </div>
+ <div class="grid two-col"><div class="card"><div class="card-title"><h3>Использование ресурсов</h3><span>Simulated telemetry</span></div><div style="margin:18px 0"><div class="stat-top"><span>GPU Load</span><b>68%</b></div><div class="barline"><i style="width:68%"></i></div><div class="stat-top"><span>VRAM</span><b>67%</b></div><div class="barline"><i style="width:67%"></i></div><div class="stat-top"><span>CPU</span><b>34%</b></div><div class="barline"><i style="width:34%"></i></div><div class="stat-top"><span>RAM</span><b>52%</b></div><div class="barline"><i style="width:52%"></i></div></div></div>
+ <div class="card"><div class="card-title"><h3>Инфраструктурные узлы</h3></div><div class="info-line"><span>AI API</span><b class="positive">Demo online</b></div><div class="info-line"><span>Model Serving</span><b class="positive">Demo online</b></div><div class="info-line"><span>PostgreSQL</span><b class="positive">Demo online</b></div><div class="info-line"><span>Metabase MCP</span><b class="amber">Не подключён</b></div><div class="info-line"><span>GPU Exporter</span><b class="amber">Не подключён</b></div></div></div>
+ <div class="demo-note">⚠ Мониторинг не получает данные от реального GPU. Для рабочей версии требуется подключить системные метрики и exporter.</div>
+</section>
+
+<section class="page" id="settings">
+ <div class="page-head"><div><div class="eyebrow">PLATFORM CONFIGURATION</div><h1>Администрирование</h1><p>Настройки безопасности, интеграций и лимитов платформы</p></div></div>
+ <div class="grid module-grid">
+  <div class="card module-card"><div class="module-icon">♙</div><h3>Управление пользователями</h3><p>Локальные учётные записи, блокировка, сброс пароля и управление сессиями.</p><div class="module-foot">IAM · Запланировано</div></div>
+  <div class="card module-card"><div class="module-icon">◇</div><h3>Безопасность</h3><p>MFA, политика паролей, время сессии, журнал входов и аудит.</p><div class="module-foot">Security · Запланировано</div></div>
+  <div class="card module-card"><div class="module-icon">⇄</div><h3>Metabase MCP</h3><p>OAuth 2.0, список доступных инструментов, контроль разрешений.</p><div class="module-foot">Integration · Не подключено</div></div>
+  <div class="card module-card"><div class="module-icon">◈</div><h3>Лимиты AI</h3><p>Квоты запросов, ограничения контекста и использование вычислительных ресурсов.</p><div class="module-foot">Quota Management · План</div></div>
+  <div class="card module-card"><div class="module-icon">▤</div><h3>Журнал аудита</h3><p>Действия пользователей, обращения к модулям и события безопасности.</p><div class="module-foot">Audit · План</div></div>
+  <div class="card module-card"><div class="module-icon">⚙</div><h3>Системные параметры</h3><p>Настройки сервисов, адреса API, резервное копирование и мониторинг.</p><div class="module-foot">Configuration · План</div></div>
+ </div><div class="demo-note">⚠ Это визуальный макет административной панели. Настройки не сохраняются и не меняют серверную конфигурацию.</div>
+</section>
+</div>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const labels={dashboard:"Обзор системы",assistant:"AI Ассистент",legal:"Legal Intelligence",finance:"Financial Intelligence",models:"Модели AI",users:"Пользователи и роли",monitoring:"Мониторинг GPU",settings:"Администрирование"};
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('crumb').textContent=labels[id]||id;window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+let toastTimer;function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+function sendMessage(){const input=document.getElementById('prompt'),v=input.value.trim();if(!v)return;const box=document.getElementById('messages');const u=document.createElement('div');u.className='message user';u.innerHTML='<small>ВЫ · СЕЙЧАС</small>';u.append(document.createTextNode(v));box.append(u);input.value='';setTimeout(()=>{const a=document.createElement('div');a.className='message';a.innerHTML='<small>AI LAB ASSISTANT · DEMO</small>';a.textContent='Демонстрационный ответ: запрос принят интерфейсом. Для получения фактического анализа необходимо подключить FastAPI, Ollama и корпоративные источники данных. В рабочей версии здесь будет сформирован ответ с опорой на найденные документы и разрешённые данные.';box.append(a);box.scrollTop=box.scrollHeight},500);box.scrollTop=box.scrollHeight}
+function sample(v){document.getElementById('prompt').value=v;document.getElementById('prompt').focus()}
+function clearChat(){document.getElementById('messages').innerHTML='<div class="message"><small>AI LAB ASSISTANT</small>Новый демонстрационный диалог. Реальная модель не подключена.</div>';toast('Создан новый диалог')}
+function filterRows(input,id){const q=input.value.toLowerCase();document.querySelectorAll('#'+id+' tbody tr').forEach(r=>r.style.display=r.innerText.toLowerCase().includes(q)?'':'none')}
+</script>
+</body>
+</html>
